@@ -12,12 +12,12 @@
   "Close": "Close",
   "Desktop": "Desktop",
   "introTitle": "Hi, I’m Mr. Jane!",
-  "introText": "I use AI to help me code, automate repetitive tasks, and build Odoo add-ons.",
-  "moreAbout": "More about me →",
+  "introText": "I’m an IT Support Specialist and IT consultant.",
+  "moreAbout": "Learn more →",
   "blogTitle": "A clock inside the wallpaper",
   "blogText": "The clock on the shelf follows your device’s local time. A layer over the original digits scales with the room, keeping the time aligned when you resize the window.",
   "viewSource": "View source ↗",
-  "aboutText": "Hi, I’m Mr. Jane. I often start with a repetitive task and use vibe coding to turn an idea into a prototype with AI. Then I try it out, review the code, and refine it for the way people work.",
+  "aboutText": "I’ve spent over seven years in IT support, helping people troubleshoot problems and choose systems that fit the way they work.",
   "project.it-helpdesk": "IT Helpdesk",
   "project.zk_biotime_attendance": "ZKBioTime Attendance",
   "project.context-scout-plugin": "Context Scout",
@@ -25,7 +25,6 @@
   "languageSwitch": "เปลี่ยนเป็นภาษาไทย",
   "github": "GitHub ↗",
   "portrait": "Mr. Jane",
-  "aboutWork": "I also build automation tools and Odoo add-ons, including an IT helpdesk and a ZKBioTime integration that imports attendance records into Odoo.",
-  "viewProjects": "View projects →",
-  "aboutData": "I’m interested in AI data annotation, building data pipelines to prepare datasets, and using retrieval-augmented generation (RAG) to help AI answer questions from documents."
+  "aboutWork": "I also build tools to cut down on repetitive tasks. One example is an integration that imports attendance records from fingerprint scanners into Odoo.",
+  "viewProjects": "View projects →"
 }
