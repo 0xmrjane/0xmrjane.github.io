@@ -4,22 +4,20 @@ main{height:100dvh;min-height:400px;position:relative;overflow:hidden;display:fl
 .room{position:absolute;width:max(100vw,177.778dvh,712px);aspect-ratio:16/9;left:50%;top:50%;transform:translate(-50%,-50%);background:center/100% url(/bg1.jpg);image-rendering:pixelated;container-type:inline-size}
 time{position:absolute;left:53.15%;top:21.95%;width:8.25%;height:5.8%;background:#090f13;color:#ed3764;display:grid;place-items:center;font-size:1.57cqw;letter-spacing:-.1cqw;text-shadow:0 0 .45cqw #d02351;transform:scaleY(1.16)}
 main:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050616ed,transparent 49%),radial-gradient(ellipse at bottom left,#050619cc,transparent 55%);pointer-events:none}
-section{position:relative;z-index:1;margin:0 0 9vh 7vw}
-.label,nav,header,a{display:flex;align-items:center;gap:16px}
-.label{font-size:clamp(9px,1vw,14px);letter-spacing:1px;color:#ff93ac;text-shadow:2px 2px #130d22}
-svg,span{color:#ff517f}
-h1{font-size:clamp(26px,7vw,100px);margin:.34em 0 .49em;letter-spacing:-.055em;text-shadow:0 .075em #665e99,.065em .13em #090a20}
-button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;border:0;background:none}
-nav{font-size:clamp(11px,1.1vw,16px);gap:22px}
-nav>*{height:3.6em;padding:0 1.4em;background:#171b35;outline:3px solid #070b1b;box-shadow:inset 0 0 0 3px #818ab0,0 6px #080819}
-nav button{background:#ff6488;color:#240f28;box-shadow:inset 0 3px #ffb0bd,inset 0 -5px #b33461,0 6px #080819}
-nav button:before{content:"▶";margin-right:.75em}
-nav>*:hover,nav>*:focus-visible{transform:translateY(-4px);outline-color:white}
-span,header button{font:bold 22px Arial}
-dialog{padding:18px 24px;background:#12162c;color:white;border:4px solid #8895bf;width:min(420px,93vw);box-shadow:8px 8px #080819}
-dialog::backdrop{background:#050618bb}
-header,dialog a{justify-content:space-between}
-header{color:#ff87a2;padding-bottom:14px}
-dialog a{border-top:2px solid #353951;padding:16px 0;font-size:clamp(10px,3vw,14px);line-height:1.6}
-dialog a:hover,header button:hover{color:#ff799b}
-@media(max-aspect-ratio:1/1){.room{left:51%;transform:translate(-52%,-50%)}section{margin:0 auto 10vh}h1{font-size:10vw;margin:.55em 0 .8em}nav{gap:14px}nav>*{padding:0 1em}}
+nav{position:absolute;left:10px;top:3vh;z-index:2;display:grid;gap:1vh;max-height:94dvh;overflow:auto}
+a{color:inherit;text-decoration:none}
+nav a{display:grid;justify-items:center;gap:4px;padding:5px;width:86px;font:bold 15px monospace;text-shadow:1px 2px 2px black;background:#090f2355;border:1px solid transparent}
+nav img{width:clamp(32px,7vh,58px);height:clamp(32px,7vh,58px);object-fit:contain;image-rendering:pixelated}
+nav a:hover,nav a[aria-current],nav a:focus-visible{background:#665c99aa;border-color:#cfbfff}
+section{position:relative;z-index:1;margin:0 0 8vh 13vw;font-size:clamp(9px,1vw,15px)}
+.label,section a:hover{color:#ff93ac}
+h1{font-size:clamp(26px,7vw,100px);margin:.36em 0 .55em;letter-spacing:-.055em;text-shadow:0 .075em #665e99,.065em .13em #090a20}
+article{position:absolute;top:35%;left:calc(50% + 45px);transform:translateX(-50%);z-index:1;background:#ebeaf1;border:2px solid black;box-shadow:5px 5px #05061788;color:#171327;width:min(480px,calc(100% - 120px));font:16px/1.5 monospace;max-height:60%;overflow:auto}
+header{display:flex;justify-content:space-between;align-items:center;background:#806ba5;color:white;font:bold 18px Arial;padding:7px 10px}
+header a{background:#eee;color:black;border:1px solid black;padding:0 5px}
+article div{padding:15px;overflow-wrap:anywhere}
+article div a{display:block;padding:8px;color:#2325ad;text-decoration:underline}
+article img{float:right}
+h2{font-size:18px;margin:0}
+@media(max-width:800px){nav{left:3px}nav a{width:65px;font-size:12px}section{margin-left:22vw}h1{font-size:8vw}article{left:calc(50% + 34px);width:calc(100% - 86px);font-size:14px}.room{left:51%;transform:translate(-52%,-50%)}}
+@media(max-height:460px){nav{gap:0}nav a{font-size:11px;padding:2px}section{margin-left:21vw}}
