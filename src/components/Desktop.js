@@ -1,12 +1,16 @@
 "use client"
 import {useEffect,useState,useRef} from 'react'
 
+import en from '../locales/en.json'
+import th from '../locales/th.json'
+
+const messages = {en, th}
 const github = 'https://github.com/0xmrjane'
 const projects = [
-  ['IT Helpdesk','it-helpdesk'],
-  ['ZKBioTime Attendance','zk_biotime_attendance'],
-  ['Context Scout','context-scout-plugin'],
-  ['English Helper','english-helper-extention']
+  ['project.it-helpdesk','it-helpdesk'],
+  ['project.zk_biotime_attendance','zk_biotime_attendance'],
+  ['project.context-scout-plugin','context-scout-plugin'],
+  ['project.english-helper-extention','english-helper-extention']
 ]
 
 function Clock({tray}){
@@ -25,38 +29,17 @@ function Clock({tray}){
 }
 
 const items = [['Home','computer'],['Projects','robot'],['Blog','browser'],['About','profile'],['Contact','contact']]
-const thai = {
-  "Home": "หน้าแรก",
-  "Introduction": "แนะนำตัว",
-  "Projects": "ผลงาน",
-  "Blog": "บล็อก",
-  "About": "เกี่ยวกับผม",
-  "Contact": "ติดต่อ",
-  "Start": "เริ่ม",
-  "Minimize": "ย่อหน้าต่าง",
-  "Maximize": "ขยายเต็มจอ",
-  "Restore": "คืนขนาดเดิม",
-  "Close": "ปิด",
-  "Desktop": "เดสก์ท็อป",
-  "Hi, I’m Mr. Jane!": "สวัสดีครับ ผม Mr. Jane",
-  "I work in IT support and build tools for the web. I’m interested in AI, LLMs and DevOps.": "ผมทำงานด้านไอทีซัพพอร์ตและพัฒนาเครื่องมือบนเว็บ สนใจ AI, LLM และ DevOps",
-  "More about me →": "รู้จักผมเพิ่มเติม →",
-  "A clock inside the wallpaper": "นาฬิกาบนภาพพื้นหลัง",
-  "The clock on the shelf follows your device’s local time. A layer over the original digits scales with the room, keeping the time aligned when you resize the window.": "นาฬิกาบนชั้นวางแสดงเวลาท้องถิ่นของอุปกรณ์คุณ ตัวเลขที่วางทับภาพเดิมจะปรับขนาดตามภาพห้อง จึงอยู่ตรงหน้าปัดแม้ปรับขนาดหน้าต่าง",
-  "View source ↗": "ดูซอร์สโค้ด ↗",
-  "Hi, I’m Mr. Jane. I’ve worked in IT support for over seven years. My interests include web development, AI, large language models and DevOps.": "สวัสดีครับ ผม Mr. Jane ทำงานด้านไอทีซัพพอร์ตมากว่า 7 ปี สนใจการพัฒนาเว็บ AI โมเดลภาษาขนาดใหญ่ และ DevOps"
-}
 function Content({page,open,t}){
   return <div className="content">
     {page==='Home' && <>
-      <img className="portrait" src="/profile.png" alt="Mr. Jane"/>
-      <h1>{t("Hi, I’m Mr. Jane!")}</h1>
-      <p>{t("I work in IT support and build tools for the web. I’m interested in AI, LLMs and DevOps.")}</p>
-      <button onClick={()=>open('About')}>{t("More about me →")}</button>
-    </>}{page==='Projects' && projects.map(([name,slug])=><a key={slug} href={github+'/'+slug}>{name} ↗</a>)}
-        {page==='Blog' && <><h2>{t("A clock inside the wallpaper")}</h2><p>{t("The clock on the shelf follows your device’s local time. A layer over the original digits scales with the room, keeping the time aligned when you resize the window.")}</p><a href={github+'/0xmrjane.github.io'}>{t("View source ↗")}</a></>}
-        {page==='About' && <><img src="/profile.png" width="84" alt="Mr. Jane"/><p>{t("Hi, I’m Mr. Jane. I’ve worked in IT support for over seven years. My interests include web development, AI, large language models and DevOps.")}</p></>}
-        {page==='Contact' && <><a href="mailto:dev@0xmrjane.com">dev@0xmrjane.com</a><a href={github}>GitHub ↗</a></>}
+      <img className="portrait" src="/profile.png" alt={t('portrait')}/>
+      <h1>{t('introTitle')}</h1>
+      <p>{t('introText')}</p>
+      <button onClick={()=>open('About')}>{t('moreAbout')}</button>
+    </>}{page==='Projects' && projects.map(([name,slug])=><a key={slug} href={github+'/'+slug}>{t(name)} ↗</a>)}
+        {page==='Blog' && <><h2>{t('blogTitle')}</h2><p>{t('blogText')}</p><a href={github+'/0xmrjane.github.io'}>{t('viewSource')}</a></>}
+        {page==='About' && <><img src="/profile.png" width="84" alt={t('portrait')}/><p>{t('aboutText')}</p></>}
+        {page==='Contact' && <><a href="mailto:dev@0xmrjane.com">dev@0xmrjane.com</a><a href={github}>{t('github')}</a></>}
   </div>
 }
 
@@ -75,7 +58,7 @@ export default function Desktop({page='Home'}){
     setLang(next)
     try { localStorage.setItem('portfolio.lang',next) } catch {}
   }
-  const t = key => lang==='th' ? thai[key] ?? key : key
+  const t = key => messages[lang][key] ?? en[key] ?? key
   const title = name => t(name==='Home'?'Introduction':name)
   const [order,setOrder]=useState(page==='Home'?['Blog','Projects','Home']:[page])
   const [states,setStates]=useState({})
@@ -127,13 +110,13 @@ export default function Desktop({page='Home'}){
         </article>
       })}
     </section>
-    {start && <aside><strong>0xmrjane</strong>{shortcuts}<a href={github}>GitHub ↗</a></aside>}
+    {start && <aside><strong>0xmrjane</strong>{shortcuts}<a href={github}>{t('github')}</a></aside>}
     <footer>
       <button aria-expanded={start} onClick={()=>setStart(!start)}><i/>{t('Start')}</button>
       <div>{items.map(([name])=>order.includes(name)&&<button key={name} aria-label={title(name)} aria-pressed={active===name}
         onClick={()=>active===name?update(name,{hidden:true}):open(name)}>{icon(name)}<span>{title(name)}</span></button>)}</div>
       <button className="language" onClick={switchLanguage}
-        title={lang==='en'?'เปลี่ยนเป็นภาษาไทย':'Switch to English'}>
+        title={t('languageSwitch')}>
         {lang.toUpperCase()}
       </button>
       <Clock tray/>
