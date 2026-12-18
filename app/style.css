@@ -3,21 +3,60 @@ body{margin:0;background:#070916;color:#fff9f2;font-family:"Press Start 2P",mono
 main{height:100dvh;min-height:400px;position:relative;overflow:hidden;display:flex;align-items:flex-end}
 .room{position:absolute;width:max(100vw,177.778dvh,712px);aspect-ratio:16/9;left:50%;top:50%;transform:translate(-50%,-50%);background:center/100% url(/bg1.jpg);image-rendering:pixelated;container-type:inline-size}
 time{position:absolute;left:53.15%;top:21.95%;width:8.25%;height:5.8%;background:#090f13;color:#ed3764;display:grid;place-items:center;font-size:1.57cqw;letter-spacing:-.1cqw;text-shadow:0 0 .45cqw #d02351;transform:scaleY(1.16)}
-main:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050616ed,transparent 49%),radial-gradient(ellipse at bottom left,#050619cc,transparent 55%);pointer-events:none}
-nav{position:absolute;left:10px;top:3vh;z-index:2;display:grid;gap:1vh;max-height:94dvh;overflow:auto}
-a{color:inherit;text-decoration:none}
-nav a{display:grid;justify-items:center;gap:4px;padding:5px;width:86px;font:bold 15px monospace;text-shadow:1px 2px 2px black;background:#090f2355;border:1px solid transparent}
-nav img{width:clamp(32px,7vh,58px);height:clamp(32px,7vh,58px);object-fit:contain;image-rendering:pixelated}
-nav a:hover,nav a[aria-current],nav a:focus-visible{background:#665c99aa;border-color:#cfbfff}
-section{position:relative;z-index:1;margin:0 0 8vh 13vw;font-size:clamp(9px,1vw,15px)}
-.label,section a:hover{color:#ff93ac}
-h1{font-size:clamp(26px,7vw,100px);margin:.36em 0 .55em;letter-spacing:-.055em;text-shadow:0 .075em #665e99,.065em .13em #090a20}
-article{position:absolute;top:35%;left:calc(50% + 45px);transform:translateX(-50%);z-index:1;background:#ebeaf1;border:2px solid black;box-shadow:5px 5px #05061788;color:#171327;width:min(480px,calc(100% - 120px));font:16px/1.5 monospace;max-height:60%;overflow:auto}
-header{display:flex;justify-content:space-between;align-items:center;background:#806ba5;color:white;font:bold 18px Arial;padding:7px 10px}
-header a{background:#eee;color:black;border:1px solid black;padding:0 5px}
-article div{padding:15px;overflow-wrap:anywhere}
-article div a{display:block;padding:8px;color:#2325ad;text-decoration:underline}
-article img{float:right}
-h2{font-size:18px;margin:0}
-@media(max-width:800px){nav{left:3px}nav a{width:65px;font-size:12px}section{margin-left:22vw}h1{font-size:8vw}article{left:calc(50% + 34px);width:calc(100% - 86px);font-size:14px}.room{left:51%;transform:translate(-52%,-50%)}}
-@media(max-height:460px){nav{gap:0}nav a{font-size:11px;padding:2px}section{margin-left:21vw}}
+body{font:16px/1.45 Consolas,monospace;color:#201b34}
+main{min-height:0;display:block}
+section{position:absolute;inset:0 0 46px;overflow:hidden}
+button,footer,header,aside{font:bold 14px Arial,sans-serif}
+button,aside,footer,article{background:#e7e5f0;border:2px outset #faf9ff;box-shadow:0 0 0 1px #161329}
+button{cursor:pointer;color:inherit;padding:5px 9px}
+button:active,button[aria-pressed=true],button[aria-expanded=true]{border-style:inset;background:#cdc6e3}
+button:focus-visible,a:focus-visible{outline:2px dashed #ff497c}
+nav{position:absolute;top:2%;left:5px;max-height:96%;overflow:auto}
+nav button{display:grid;justify-items:center;gap:4px;width:82px;padding:6px 0;margin:0 0 6px;background:none;border:1px solid transparent;box-shadow:none;color:white;text-shadow:1px 2px 2px black;font: bold 15px Consolas,monospace}
+nav button:hover,nav button:focus-visible{background:#665c9999;border-color:#cfbfff}
+img{image-rendering:pixelated;object-fit:contain}
+nav img{width:clamp(30px,7vh,56px);height:clamp(30px,7vh,56px)}
+article{position:absolute;left:35%;top:34%;width:min(440px,46%);max-height:60%;box-shadow:0 0 0 2px #151125,5px 6px #09091f66}
+article:not([hidden]){display:flex;flex-direction:column}
+article[data-name=Home]{left:11%;top:10%;width:min(460px,38%)}
+article[data-name=Projects]{left:auto;right:5%;top:33%;width:min(390px,36%)}
+article[data-name=Blog]{left:20%;top:auto;bottom:5%;width:min(455px,40%);max-height:39%}
+article.full{inset:0!important;width:100%!important;height:100%;max-height:100%!important}
+header,footer,footer div,footer button,aside button{display:flex;align-items:center;gap:5px}
+header{padding:5px 6px;color:white;background:#786799;cursor:move;touch-action:none;user-select:none}
+.active header,aside strong{background:linear-gradient(95deg,#443788,#9174c1);color:white}
+header strong{flex:1}
+header img,footer img,aside img{width:21px;height:21px}
+header button{width:23px;height:22px;color:#18132f;font:bold 17px/15px Arial;padding:0}
+header button:last-child:hover{background:#ff91a9}
+.content{padding:18px;overflow:auto}
+.content a,aside a{display:block;color:#392999;padding:6px 0}
+.content a:hover{color:#a01d62}
+.portrait{float:right;width:27%;margin:0 0 10px 12px}
+h1,h2{font:bold 20px Arial;margin:0}
+p{margin:10px 0 15px}
+footer{position:absolute;bottom:0;width:100%;height:46px;padding:5px;gap:8px}
+footer div{flex:1;min-width:0}
+footer button{height:32px;justify-content:center}
+footer div button{flex:0 1 155px;min-width:0;padding:2px}
+footer span{overflow:hidden;text-overflow:ellipsis}
+footer b{border:2px inset white;padding:5px 8px;font:15px Consolas,monospace}
+i{width:16px;height:16px;background:conic-gradient(#62bc86 25%,#ffc750 0 50%,#538cd9 0 75%,#ee5471 0);transform:skewY(-9deg)}
+aside{position:absolute;bottom:46px;left:3px;width:205px;padding:3px}
+aside strong,aside a,aside button{display:flex;width:100%;padding:10px;border:none;box-shadow:none;gap:10px}
+aside button:hover,aside a:hover{background:#483c89;color:white}
+@media(max-width:850px){
+.room{left:51%;transform:translate(-52%,-50%)}
+nav button{width:65px;font-size:12px}
+article[data-name]{left:22%;right:auto;top:36%;bottom:auto;width:75%;max-height:56%}
+article[data-name=Home]{left:20%;top:32%;max-height:42%}
+article[data-name=Projects]{top:65%;max-height:33%}
+article[data-name=Blog]{left:20%;top:2%;max-height:18%}
+.content{padding:10px;font-size:14px}
+h1,h2{font-size:17px}
+footer span{display:none}
+footer div button{flex:0 1 46px}
+footer button,footer b{padding:3px}
+}
+@media(max-height:600px){article[data-name]{max-height:50%;top:30%}article[data-name=Home]{top:4%}article[data-name=Blog]{top:48%}nav button{padding:1px;margin:0}}
+time{font-family:"Press Start 2P",monospace}aside,footer{z-index:10}
