@@ -60,3 +60,8 @@ footer button,footer b{padding:3px}
 }
 @media(max-height:600px){article[data-name]{max-height:50%;top:30%}article[data-name=Home]{top:4%}article[data-name=Blog]{top:48%}nav button{padding:1px;margin:0}}
 time{font-family:"Press Start 2P",monospace}aside,footer{z-index:10}
+footer .language{flex:none;width:36px;background:transparent;border:1px solid transparent;box-shadow:none}
+footer .language:hover,footer .language:focus-visible{background:#d4cde9;border:1px outset white}
+footer .language:active{border-style:inset}
+:lang(th) .content{font-family:Tahoma,Arial,sans-serif;line-height:1.6}
+@media(max-width:420px){footer,footer div{gap:3px}footer img{max-width:100%}footer .language{width:30px}footer button{padding:2px}}
