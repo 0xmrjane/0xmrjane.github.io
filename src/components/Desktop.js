@@ -41,6 +41,7 @@ function Content({page,open,t}){
         {page==='About' && <>
           <img className="portrait" src="/profile.png" alt={t('portrait')}/>
           <p>{t('aboutText')}</p>
+          <p>{t('aboutData')}</p>
           <p>{t('aboutWork')}</p>
           <button onClick={()=>open('Projects')}>{t('viewProjects')}</button>
         </>}
