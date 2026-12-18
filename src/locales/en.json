@@ -17,12 +17,14 @@
   "blogTitle": "A clock inside the wallpaper",
   "blogText": "The clock on the shelf follows your device’s local time. A layer over the original digits scales with the room, keeping the time aligned when you resize the window.",
   "viewSource": "View source ↗",
-  "aboutText": "Hi, I’m Mr. Jane. I’ve worked in IT support for over seven years. My interests include web development, AI, large language models and DevOps.",
+  "aboutText": "I’m Mr. Jane, a solo developer and systems tinkerer. After more than seven years in IT support, I’m always looking for everyday tasks I can automate.",
   "project.it-helpdesk": "IT Helpdesk",
   "project.zk_biotime_attendance": "ZKBioTime Attendance",
   "project.context-scout-plugin": "Context Scout",
   "project.english-helper-extention": "English Helper",
   "languageSwitch": "เปลี่ยนเป็นภาษาไทย",
   "github": "GitHub ↗",
-  "portrait": "Mr. Jane"
+  "portrait": "Mr. Jane",
+  "aboutWork": "I build bots and automated workflows, experiment with AI, and run my own servers. Two of my projects bring everyday work into Odoo: an IT helpdesk for Odoo 18 and a ZKBioTime integration that imports attendance records from fingerprint scanners.",
+  "viewProjects": "View projects →"
 }

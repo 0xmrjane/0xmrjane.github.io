@@ -38,7 +38,12 @@ function Content({page,open,t}){
       <button onClick={()=>open('About')}>{t('moreAbout')}</button>
     </>}{page==='Projects' && projects.map(([name,slug])=><a key={slug} href={github+'/'+slug}>{t(name)} ↗</a>)}
         {page==='Blog' && <><h2>{t('blogTitle')}</h2><p>{t('blogText')}</p><a href={github+'/0xmrjane.github.io'}>{t('viewSource')}</a></>}
-        {page==='About' && <><img src="/profile.png" width="84" alt={t('portrait')}/><p>{t('aboutText')}</p></>}
+        {page==='About' && <>
+          <img className="portrait" src="/profile.png" alt={t('portrait')}/>
+          <p>{t('aboutText')}</p>
+          <p>{t('aboutWork')}</p>
+          <button onClick={()=>open('Projects')}>{t('viewProjects')}</button>
+        </>}
         {page==='Contact' && <><a href="mailto:dev@0xmrjane.com">dev@0xmrjane.com</a><a href={github}>{t('github')}</a></>}
   </div>
 }

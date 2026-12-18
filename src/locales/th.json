@@ -17,12 +17,14 @@
   "blogTitle": "นาฬิกาบนภาพพื้นหลัง",
   "blogText": "นาฬิกาบนชั้นวางแสดงเวลาท้องถิ่นของอุปกรณ์คุณ ตัวเลขที่วางทับภาพเดิมจะปรับขนาดตามภาพห้อง จึงอยู่ตรงหน้าปัดแม้ปรับขนาดหน้าต่าง",
   "viewSource": "ดูซอร์สโค้ด ↗",
-  "aboutText": "สวัสดีครับ ผม Mr. Jane ทำงานด้านไอทีซัพพอร์ตมากว่า 7 ปี สนใจการพัฒนาเว็บ AI โมเดลภาษาขนาดใหญ่ และ DevOps",
+  "aboutText": "ผม Mr. Jane ครับ ผมพัฒนาซอฟต์แวร์ด้วยตัวเองและชอบลงมือปรับแต่งระบบ จากประสบการณ์ด้านไอทีซัพพอร์ตกว่า 7 ปี ผมมักตั้งคำถามว่า งานที่ต้องทำซ้ำทุกวันมีส่วนไหนให้โปรแกรมช่วยได้บ้าง",
   "project.it-helpdesk": "IT Helpdesk",
   "project.zk_biotime_attendance": "ZKBioTime Attendance",
   "project.context-scout-plugin": "Context Scout",
   "project.english-helper-extention": "English Helper",
   "languageSwitch": "Switch to English",
   "github": "GitHub ↗",
-  "portrait": "Mr. Jane"
+  "portrait": "Mr. Jane",
+  "aboutWork": "ผมสร้างบอตและระบบอัตโนมัติ ทดลองใช้ AI ในงานต่าง ๆ และดูแลเซิร์ฟเวอร์ของตัวเอง ตัวอย่างงานที่ทำคือโมดูลรับแจ้งปัญหาไอทีบน Odoo 18 และตัวเชื่อม ZKBioTime ที่นำเวลาเข้าออกงานจากเครื่องสแกนนิ้วเข้า Odoo",
+  "viewProjects": "ดูผลงาน →"
 }
