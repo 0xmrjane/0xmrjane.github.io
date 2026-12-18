@@ -52,6 +52,53 @@ function Content({page,open,t}){
 const icon = name => <img src={'/'+items.find(([key])=>key===name)[1]+'.png'} alt=""/>
 const clamp = value => Math.min(1,Math.max(0,value))
 
+const layoutKey = 'portfolio.icons.v1'
+
+function Shortcut({name,index,t,open,position,save}){
+  const pointer=useRef(null)
+  const [preview,setPreview]=useState(null)
+  const pos=preview || position
+  const style=pos ? {
+    left:pos.x*100+'%', top:pos.y*100+'%',
+    transform:'translate('+(-100*pos.x)+'%,'+(-100*pos.y)+'%)'
+  } : {'--slot':index}
+
+  function begin(e){
+    if(!e.isPrimary || e.button!==0)return
+    const box=e.currentTarget.getBoundingClientRect()
+    pointer.current={id:e.pointerId,x:e.clientX,y:e.clientY,left:box.left,top:box.top}
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+  function move(e){
+    const d=pointer.current
+    if(!d || d.id!==e.pointerId)return
+    const dx=e.clientX-d.x, dy=e.clientY-d.y
+    if(!d.pos && Math.hypot(dx,dy)<6)return
+    const el=e.currentTarget
+    const area=el.parentNode.getBoundingClientRect()
+    d.pos={
+      x:clamp((d.left+dx-area.left)/Math.max(1,area.width-el.offsetWidth)),
+      y:clamp((d.top+dy-area.top)/Math.max(1,area.height-el.offsetHeight))
+    }
+    setPreview(d.pos)
+  }
+  function finish(e){
+    const d=pointer.current
+    if(d?.id!==e.pointerId)return
+    if(d.pos)save(name,d.pos)
+    else open(name)
+    setPreview(null)
+    pointer.current=null
+  }
+  return <button style={style} className={preview?'moving':''}
+    onPointerDown={begin} onPointerMove={move} onPointerUp={finish}
+    onLostPointerCapture={()=>{pointer.current=null;setPreview(null)}}
+    onClick={e=>{if(e.detail===0)open(name)}}
+    onPointerCancel={()=>{pointer.current=null;setPreview(null)}}>
+    {icon(name)}{t(name)}
+  </button>
+}
+
 export default function Desktop({page='Home'}){
   const [lang,setLang]=useState('en')
   useEffect(()=>{
@@ -92,11 +139,31 @@ export default function Desktop({page='Home'}){
     update(name,{x:clamp((e.clientX-d.x)/Math.max(1,area.clientWidth-el.offsetWidth)),
                  y:clamp((e.clientY-d.y)/Math.max(1,area.clientHeight-el.offsetHeight))})
   }
+  const [positions,setPositions]=useState({})
+  useEffect(()=>{
+    try {
+      const saved=JSON.parse(localStorage.getItem(layoutKey)||'{}')
+      const valid={}
+      for(const [name] of items){
+        const p=saved[name]
+        if(Number.isFinite(p?.x) && Number.isFinite(p?.y))valid[name]={x:clamp(p.x),y:clamp(p.y)}
+      }
+      setPositions(valid)
+    } catch {}
+  },[])
+  function arrange(next){
+    setPositions(next)
+    try {localStorage.setItem(layoutKey,JSON.stringify(next))} catch {}
+  }
   const shortcuts=items.map(([name])=><button key={name} onClick={()=>open(name)}>{icon(name)}{t(name)}</button>)
   return <main onKeyDown={e=>{if(e.key==='Escape')setStart(false)}}>
     <div className="room"><Clock/></div>
     <section onPointerDown={()=>setStart(false)}>
-      <nav aria-label={t('Desktop')}>{shortcuts}</nav>
+      <nav aria-label={t('Desktop')}>
+        {items.map(([name],index)=><Shortcut key={name} name={name} index={index}
+          t={t} open={open} position={positions[name]}
+          save={(key,pos)=>arrange({...positions,[key]:pos})}/>)}
+      </nav>
       {items.filter(([name])=>order.includes(name)).map(([name])=>{
         const {hidden,full,x,y}=states[name]||{}
         const maximize=()=>update(name,{full:!full})
@@ -115,7 +182,9 @@ export default function Desktop({page='Home'}){
         </article>
       })}
     </section>
-    {start && <aside><strong>0xmrjane</strong>{shortcuts}<a href={github}>{t('github')}</a></aside>}
+    {start && <aside><strong>0xmrjane</strong>{shortcuts}
+      <button onClick={()=>{arrange({});setStart(false)}}>{t('resetIcons')}</button>
+      <a href={github}>{t('github')}</a></aside>}
     <footer>
       <button aria-expanded={start} onClick={()=>setStart(!start)}><i/>{t('Start')}</button>
       <div>{items.map(([name])=>order.includes(name)&&<button key={name} aria-label={title(name)} aria-pressed={active===name}

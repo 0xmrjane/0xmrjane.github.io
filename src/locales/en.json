@@ -26,5 +26,6 @@
   "github": "GitHub ↗",
   "portrait": "Mr. Jane",
   "aboutWork": "I also build tools to cut down on repetitive tasks. One example is an integration that imports attendance records from fingerprint scanners into Odoo.",
-  "viewProjects": "View projects →"
+  "viewProjects": "View projects →",
+  "resetIcons": "Reset icon positions"
 }

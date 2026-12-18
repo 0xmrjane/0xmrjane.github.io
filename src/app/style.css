@@ -11,7 +11,11 @@ button,aside,footer,article{background:#e7e5f0;border:2px outset #faf9ff;box-sha
 button{cursor:pointer;color:inherit;padding:5px 9px}
 button:active,button[aria-pressed=true],button[aria-expanded=true]{border-style:inset;background:#cdc6e3}
 button:focus-visible,a:focus-visible{outline:2px dashed #ff497c}
-nav{position:absolute;top:2%;left:5px;max-height:96%;overflow:auto}
+nav{position:absolute;inset:0;pointer-events:none}
+nav button{position:absolute;left:5px;top:calc(2% + var(--slot)*min(19%,96px));pointer-events:auto;touch-action:none;user-select:none;-webkit-touch-callout:none}
+nav img{pointer-events:none}
+nav button.moving{z-index:8;cursor:grabbing;background:#67589b77;border:1px dashed white}
+aside{max-height:calc(100% - 46px);overflow:auto}
 nav button{display:grid;justify-items:center;gap:4px;width:82px;padding:6px 0;margin:0 0 6px;background:none;border:1px solid transparent;box-shadow:none;color:white;text-shadow:1px 2px 2px black;font: bold 15px Consolas,monospace}
 nav button:hover,nav button:focus-visible{background:#665c9999;border-color:#cfbfff}
 img{image-rendering:pixelated;object-fit:contain}
