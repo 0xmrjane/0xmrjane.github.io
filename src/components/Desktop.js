@@ -28,7 +28,7 @@ function Clock({tray}){
   return tray ? <b>{time}</b> : <time dateTime={time || undefined}>{time}</time>
 }
 
-const items = [['Home','computer'],['Projects','robot'],['Blog','browser'],['About','profile'],['Contact','contact']]
+const items = [['Home','computer.png'],['Projects','robot.png'],['Blog','blog-bot.svg'],['About','profile.png'],['Contact','contact-bot.svg']]
 function Content({page,open,t}){
   return <div className="content">
     {page==='Home' && <>
@@ -49,7 +49,7 @@ function Content({page,open,t}){
 }
 
 
-const icon = name => <img src={'/'+items.find(([key])=>key===name)[1]+'.png'} alt=""/>
+const icon = name => <img src={'/'+items.find(([key])=>key===name)[1]} alt=""/>
 const clamp = value => Math.min(1,Math.max(0,value))
 
 const layoutKey = 'portfolio.icons.v1'
@@ -197,4 +197,3 @@ export default function Desktop({page='Home'}){
     </footer>
   </main>
 }
-
