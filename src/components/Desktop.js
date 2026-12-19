@@ -28,7 +28,7 @@ function Clock({tray}){
   return tray ? <b>{time}</b> : <time dateTime={time || undefined}>{time}</time>
 }
 
-const items = [['Home','computer.png'],['Projects','robot.png'],['Blog','blog-bot.svg'],['About','profile.png'],['Contact','contact-bot.svg']]
+const items = [['Home','computer.png'],['Projects','robot.png'],['Blog','blog-pixel.svg'],['About','profile.png'],['Contact','contact-pixel.svg']]
 function Content({page,open,t}){
   return <div className="content">
     {page==='Home' && <>
